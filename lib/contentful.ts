@@ -28,7 +28,6 @@ export async function getPageBySlug(slug: string, preview = false) {
 export async function getAllSupportCategories(preview = false) {
   const entries = await getClient(preview).getEntries<SupportCategorySkeleton>({
     content_type: "supportCategory",
-    order: ["fields.title"],
   });
   return entries.items;
 }
@@ -46,7 +45,6 @@ export async function getArticlesByCategory(categoryId: string, preview = false)
   const entries = await getClient(preview).getEntries<SupportArticleSkeleton>({
     content_type: "supportArticle",
     "fields.category.sys.id": categoryId,
-    order: ["fields.title"],
   });
   return entries.items;
 }
